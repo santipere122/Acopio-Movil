@@ -1,0 +1,57 @@
+.panel {
+  border: 1px solid #2a2b33;
+  border-radius: 16px;
+  padding: 12px;
+  background: #121317;
+}
+
+.hint {
+  display: block;
+  margin-top: 10px;
+  opacity: 0.75;
+  font-size: 0.9rem;
+}
+
+/* Acordeón fecha */
+.date-accordion {
+  border: 1px solid #2a2b33;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.date-header {
+  --background: #1e1f26;
+}
+
+.date-body {
+  background: #121317;
+  padding: 10px;
+}
+
+/* datetime fix (igual que tu dt-fix) */
+.dt-fix {
+  width: 100%;
+  min-height: 360px;
+  color-scheme: dark;
+
+  --background: #1e1f26;
+  --color: #ffffff;
+}
+
+/* Botón hoy */
+.today-btn {
+  margin-right: 6px;
+  opacity: 0.9;
+}
+
+/* Reutiliza tu estilo app-item/app-btn si ya existe global */
+.app-item {
+  --background: #1e1f26;
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.app-btn {
+  margin-top: 8px;
+}

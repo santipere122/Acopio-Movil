@@ -1,0 +1,131 @@
+.app-segment {
+  margin-top: 10px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Caja de detalles */
+.detalle-box {
+  border-left: 2px solid rgba(255, 255, 255, 0.08);
+  margin-left: 10px;
+  padding-left: 10px;
+}
+
+/* El item de detalles sin “overlay raro” */
+.detalle-item {
+  --background: transparent;
+  --padding-start: 0px;
+}
+
+/* Fondo de los modales */
+.admin-modal {
+  --background: #121317;
+}
+
+/* Datebox */
+.date-box {
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 14px;
+  padding: 10px;
+  background: rgba(255,255,255,0.04);
+}
+
+.date-label {
+  display: block;
+  font-size: 13px;
+  opacity: 0.75;
+  margin-bottom: 8px;
+}
+
+/* Ion-datetime en Android se porta mejor si no lo dejas “apretado” */
+.dt-fix {
+  width: 100%;
+}
+
+.date-item {
+  --background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 14px;
+  padding: 8px 10px;
+}
+
+.date-title {
+  font-weight: 700;
+  font-size: 12px;
+  opacity: .75;
+}
+
+.date-value {
+  font-weight: 800;
+  font-size: 14px;
+}
+
+/* ===== Fecha (Agregar acopio) ===== */
+.date-card{
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  padding: 12px;
+  background: rgba(255,255,255,0.04);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+}
+
+.date-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.date-title{
+  font-weight: 700;
+  font-size: 12px;
+  opacity: .75;
+}
+
+.date-value{
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: .2px;
+}
+
+.date-today{
+  --padding-start: 10px;
+  --padding-end: 10px;
+  --border-radius: 999px;
+  height: 28px;
+  font-weight: 700;
+  opacity: .95;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+}
+
+.date-input{
+  --background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 14px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+.date-input ion-icon{
+  opacity: .85;
+}
+.date-input ion-input{
+  --padding-top: 10px;
+  --padding-bottom: 10px;
+}
+
+
+/* Hace que el ion-select se vea como input grande */
+.modal-card ion-select {
+  width: 100%;
+  min-height: 48px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.modal-card ion-select::part(text) {
+  white-space: normal;
+  line-height: 1.25;
+}

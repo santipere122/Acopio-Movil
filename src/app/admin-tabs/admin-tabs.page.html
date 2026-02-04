@@ -1,0 +1,20 @@
+<ion-tabs>
+  <ion-tab-bar slot="bottom">
+
+    <ion-tab-button tab="acopios" href="/admin-tabs/acopios">
+      <ion-icon name="list-outline"></ion-icon>
+      <ion-label>Acopios</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="inicio-dia" href="/admin-tabs/inicio-dia">
+      <ion-icon name="settings-outline"></ion-icon>
+      <ion-label>Inicio día</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="admin-logout" class="logout-tab" (click)="logout()">
+      <ion-icon name="log-out-outline"></ion-icon>
+      <ion-label>Cerrar sesión</ion-label>
+    </ion-tab-button>
+
+  </ion-tab-bar>
+</ion-tabs>

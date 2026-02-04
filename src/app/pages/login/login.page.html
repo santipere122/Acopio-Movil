@@ -1,0 +1,71 @@
+<ion-content fullscreen class="login-background">
+  <div class="login-wrapper">
+    <ion-card class="login-card">
+
+      <h1 class="title">Acopios</h1>
+      <p class="subtitle">Inicia sesión</p>
+
+      <form (ngSubmit)="login()">
+
+        <!-- Usuario -->
+        <ion-item class="login-item" lines="none">
+          <ion-icon slot="start" name="person-outline"></ion-icon>
+          <ion-input
+            label="Usuario"
+            labelPlacement="stacked"
+            [(ngModel)]="username"
+            name="username"
+            autocomplete="username"
+            required>
+          </ion-input>
+        </ion-item>
+
+        <!-- Contraseña -->
+        <ion-item class="login-item" lines="none">
+          <ion-icon slot="start" name="lock-closed-outline"></ion-icon>
+
+          <ion-input
+            label="Contraseña"
+            labelPlacement="stacked"
+            [(ngModel)]="password"
+            name="password"
+            [type]="showPassword ? 'text' : 'password'"
+            autocomplete="current-password"
+            required>
+          </ion-input>
+
+          <ion-button
+            fill="clear"
+            slot="end"
+            class="eye-btn"
+            type="button"
+            (click)="togglePassword()">
+            <ion-icon
+              [name]="showPassword ? 'eye-off-outline' : 'eye-outline'">
+            </ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <!-- Recordar usuario -->
+        <ion-item lines="none" class="remember-item">
+          <ion-checkbox
+            slot="start"
+            [(ngModel)]="rememberUser"
+            name="rememberUser">
+          </ion-checkbox>
+          <ion-label>Recordar usuario</ion-label>
+        </ion-item>
+
+        <!-- Botón login -->
+        <ion-button
+          expand="block"
+          color="primary"
+          class="login-btn"
+          type="submit">
+          Entrar
+        </ion-button>
+
+      </form>
+    </ion-card>
+  </div>
+</ion-content>

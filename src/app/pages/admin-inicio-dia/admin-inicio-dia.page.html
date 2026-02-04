@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Iniciar día</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="panel">
+
+    <!-- Fecha (acordeón) -->
+    <div class="date-accordion">
+      <ion-item button detail="false" class="date-header" (click)="toggleFecha()">
+        <ion-icon name="calendar-outline" slot="start"></ion-icon>
+
+        <ion-label>
+          <h2>Fecha</h2>
+          <p>{{ formatearFechaLargaES(fechaSeleccionada) }}</p>
+        </ion-label>
+
+        <ion-button fill="clear" size="small" class="today-btn" (click)="irAHoy($event)">
+          Hoy
+        </ion-button>
+
+        <ion-icon
+          slot="end"
+          [name]="mostrarFecha ? 'chevron-up-outline' : 'chevron-down-outline'">
+        </ion-icon>
+      </ion-item>
+
+      <div *ngIf="mostrarFecha" class="date-body">
+        <ion-datetime
+          presentation="date"
+          [value]="fechaSeleccionada"
+          (ionChange)="onFechaChange($event)"
+          class="dt-fix"
+        ></ion-datetime>
+      </div>
+    </div>
+
+    <ion-button class="app-btn" expand="block" color="primary" (click)="iniciarDia()">
+      <ion-icon slot="start" name="play-circle-outline"></ion-icon>
+      Iniciar día
+    </ion-button>
+
+
+  </div>
+
+</ion-content>

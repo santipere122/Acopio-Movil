@@ -1,0 +1,98 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Historial</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Acordeón de fecha -->
+  <div class="date-accordion">
+
+    <!-- Header clickable -->
+    <ion-item button detail="false" class="date-header" (click)="toggleFecha()">
+  <ion-icon name="calendar-outline" slot="start"></ion-icon>
+
+  <ion-label>
+    <h2>Fecha</h2>
+    <p>{{ formatearFechaLargaES(fechaSeleccionada) }}</p>
+  </ion-label>
+
+  <!-- HOY -->
+  <ion-button
+    fill="clear"
+    size="small"
+    class="today-btn"
+    (click)="irAHoy($event)"
+    [disabled]="esHoy()"
+  >
+    <ion-icon slot="icon-only" name="today-outline"></ion-icon>
+  </ion-button>
+
+  <ion-icon
+    slot="end"
+    [name]="mostrarFecha ? 'chevron-up-outline' : 'chevron-down-outline'">
+  </ion-icon>
+</ion-item>
+
+
+    <!-- Contenido desplegable -->
+    <div *ngIf="mostrarFecha" class="date-body">
+      <ion-datetime
+        presentation="date"
+        [value]="fechaSeleccionada"
+        (ionChange)="onFechaChange($event)"
+        class="dt-fix"
+      ></ion-datetime>
+    </div>
+
+  </div>
+
+  <!-- Filtro de estado -->
+<ion-segment
+  class="estado-segment"
+  [value]="filtroEstado"
+  (ionChange)="onEstadoChange($event)"
+>
+  <ion-segment-button value="NO_PENDIENTES">
+    <ion-label>Hechos</ion-label>
+  </ion-segment-button>
+
+  <ion-segment-button value="Todos">
+    <ion-label>Todos</ion-label>
+  </ion-segment-button>
+
+  <ion-segment-button value="Pendiente">
+    <ion-label>Pendientes</ion-label>
+  </ion-segment-button>
+
+  <ion-segment-button value="Realizado">
+    <ion-label>Realizados</ion-label>
+  </ion-segment-button>
+
+  <ion-segment-button value="Reasignado">
+    <ion-label>Reasignados</ion-label>
+  </ion-segment-button>
+</ion-segment>
+
+
+  <!-- Lista -->
+<ion-list>
+  <ion-item class="app-item" *ngFor="let a of acopiosFiltrados; let i = index" lines="none">
+    <ion-label>
+    <h2><span class="nro">{{ i + 1 }}</span> {{ a.cliente }}</h2>
+      <p>{{ a.direccion }}</p>
+      <p>
+        <strong>Hora:</strong> {{ a.horaRecogida || 'Sin hora' }}
+        &nbsp;|&nbsp;
+        <strong>Estado:</strong>
+        <ion-badge class="app-badge" [color]="badgeColor(a.estado)">
+          {{ a.estado }}
+        </ion-badge>
+      </p>
+    </ion-label>
+  </ion-item>
+</ion-list>
+
+
+</ion-content>

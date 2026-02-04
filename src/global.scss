@@ -1,0 +1,377 @@
+@import "@ionic/angular/css/ionic.bundle.css";
+@import "@ionic/angular/css/palettes/dark.class.css";
+
+/* ===== Tema oscuro ===== */
+:root {
+  --app-bg: #0f1115;
+  --app-surface: #171a21;
+  --app-surface-2: #1e2230;
+  --app-border: rgba(255, 255, 255, 0.08);
+  --app-text: rgba(255, 255, 255, 0.92);
+  --app-muted: rgba(255, 255, 255, 0.65);
+}
+
+html, body, ion-app, ion-router-outlet {
+  height: 100%;
+}
+
+ion-content {
+  --background: var(--app-bg);
+}
+
+ion-toolbar {
+  --background: var(--app-bg);
+  --color: var(--app-text);
+  border-bottom: 1px solid var(--app-border);
+}
+
+ion-title {
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+ion-list {
+  background: transparent;
+}
+
+/* Items estilo card */
+.app-item {
+  --background: var(--app-surface);
+  --color: var(--app-text);
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+
+.app-item h2 {
+  margin: 0 0 4px 0;
+}
+
+.app-item p {
+  color: var(--app-muted);
+  margin: 2px 0;
+}
+
+/* Searchbar */
+.app-search {
+  --background: var(--app-surface);
+  --color: var(--app-text);
+  --placeholder-color: rgba(255,255,255,0.45);
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+/* Botones */
+.app-btn {
+  --border-radius: 12px;
+  font-weight: 600;
+}
+
+/* Badge pill */
+.app-badge {
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-weight: 600;
+}
+
+/* Segment */
+.app-segment {
+  --background: var(--app-surface);
+  border: 1px solid var(--app-border);
+}
+/* Layout padding estable (web + APK) */
+.page {
+  padding: 12px;
+}
+
+/* Searchbar más estable en Android */
+ion-searchbar {
+  padding-inline: 12px;
+}
+
+.app-search {
+  --background: var(--app-surface);
+  --color: var(--app-text);
+  --placeholder-color: rgba(255,255,255,0.45);
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  margin: 12px 0;
+  --min-height: 44px;
+}
+
+/* Segment scrollable y con look consistente */
+.app-segment {
+  --background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  margin: 10px 0;
+}
+
+/* ion-item tipo card (APK friendly) */
+.app-item {
+  --background: var(--app-surface);
+  --color: var(--app-text);
+  --border-radius: 14px;
+
+  margin: 10px 0;
+  border: 1px solid var(--app-border);
+}
+
+/* Detalles debajo del item */
+.detalle-box {
+  padding: 0 4px 12px 4px;
+}
+
+.detalle-item {
+  --background: transparent;
+  --color: var(--app-text);
+}
+
+/* Modal look */
+.app-modal {
+  --background: var(--app-surface);
+}
+
+/* ===== Modal Pro Dark ===== */
+.app-modal::part(content){
+  --background: var(--app-bg);
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+}
+
+/* Toolbar */
+.modal-toolbar{
+  --background: var(--app-bg);
+  --color: var(--app-text);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.modal-close{
+  font-weight: 700;
+  opacity: .9;
+}
+
+/* Content */
+.modal-content{
+  --background: var(--app-bg);
+}
+
+/* Info block */
+.modal-info{
+  padding: 10px 12px;
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  background: var(--app-surface);
+  margin-bottom: 12px;
+}
+
+.modal-cliente{
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: .2px;
+  color: var(--app-text);
+  margin-bottom: 4px;
+}
+
+.modal-dir{
+  font-size: 12px;
+  opacity: .75;
+  line-height: 1.25;
+}
+
+.modal-extra{
+  margin-top: 8px;
+  font-size: 12px;
+  opacity: .75;
+}
+
+/* Card form */
+.modal-card{
+  border: 1px solid var(--app-border);
+  border-radius: 14px;
+  background: var(--app-surface);
+  overflow: hidden;
+}
+
+/* Items */
+.modal-item{
+  --background: transparent;
+  --color: var(--app-text);
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --min-height: 66px;
+}
+
+.modal-item ion-label{
+  font-size: 12px;
+  opacity: .8;
+  margin-bottom: 6px;
+}
+
+.modal-item ion-input{
+  font-weight: 700;
+}
+
+/* Button */
+.modal-primary{
+  margin-top: 14px;
+  --border-radius: 14px;
+  font-weight: 800;
+}
+
+/* Espacio extra abajo para que no quede pegado */
+.modal-safe-area{
+  height: 12px;
+}
+
+/* Numeración – accent suave */
+.nro{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+
+  border-radius: 999px;
+
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: .3px;
+
+  margin-right: 10px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(64,160,255,0.22),
+    rgba(64,160,255,0.12)
+  );
+
+  border: 1px solid rgba(64,160,255,0.35);
+  color: #eaf3ff;
+
+  box-shadow:
+    0 6px 16px rgba(0,0,0,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+
+/* Para que el número quede alineado con el texto */
+ion-item .nro{
+  transform: translateY(-1px);
+}
+
+/* Títulos un poquito más elegantes */
+ion-item.app-item h2{
+  display:flex;
+  align-items:center;
+  gap: 0; /* porque ya hay margin-right */
+  font-weight: 800;
+  letter-spacing: .2px;
+}
+/* Ionic 8: overlay del select usa shadow DOM + estructura distinta */
+ion-popover.cliente-popover-v8 {
+  --width: 94vw !important;
+  --max-width: 94vw !important;
+}
+
+/* asegura que el panel no quede angosto */
+ion-popover.cliente-popover-v8::part(content) {
+  width: 94vw !important;
+  max-width: 94vw !important;
+}
+
+/* fuerza que el texto de las opciones haga wrap */
+ion-popover.cliente-popover-v8 ion-item,
+ion-popover.cliente-popover-v8 ion-label,
+ion-popover.cliente-popover-v8 .select-interface-option {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: unset !important;
+  line-height: 1.25 !important;
+}
+
+/* filas más altas para que entre la dirección */
+ion-popover.cliente-popover-v8 ion-item {
+  --min-height: 60px;
+}
+.select-like{
+  white-space: pre-line; /* para que el \n se vea */
+  line-height: 1.25;
+  font-weight: 700;
+  opacity: .9;
+}
+
+/* Popover grande (como tu select cheto) */
+ion-popover.cliente-popover-custom {
+  --width: 94vw;
+  --max-width: 94vw;
+}
+ion-popover.cliente-popover-custom::part(content) {
+  width: 94vw;
+  max-width: 94vw;
+}
+.mapa-modal::part(content) {
+  width: 92vw;
+  height: 90vh;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.mapa-modal ion-content {
+  --background: #000;
+}
+
+.mapa-modal::part(content) {
+  width: 92vw;
+  height: 90vh;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.mapa-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.mapa-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Botón flotante encima del mapa */
+ion-fab {
+  z-index: 9999;
+}
+
+ion-fab-button {
+  --border-radius: 999px;
+  --box-shadow: 0 8px 24px rgba(0,0,0,.45);
+}
+.mapa-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.mapa-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Asegura que el fab quede ENCIMA del iframe */
+.mapa-wrapper ion-fab {
+  position: fixed;
+  z-index: 99999 !important;
+}
+
+/* por si acaso */
+.mapa-wrapper ion-fab-button {
+  z-index: 99999 !important;
+}

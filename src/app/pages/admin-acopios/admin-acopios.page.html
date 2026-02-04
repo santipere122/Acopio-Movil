@@ -1,0 +1,634 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Acopios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <div class="page">
+
+    <!-- Top actions -->
+    <ion-button class="app-btn" expand="block" color="primary" (click)="agregarAcopio()">
+      <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+      Agregar acopio
+    </ion-button>
+
+    <ion-searchbar
+      class="app-search"
+      placeholder="Buscar cliente, chofer, dirección..."
+      [value]="searchTerm"
+      (ionInput)="onSearchInput($event)"
+      (ionClear)="onSearchClear()"
+      debounce="400">
+    </ion-searchbar>
+
+    <!-- Filtro estado -->
+    <ion-segment
+      class="app-segment"
+      [scrollable]="true"
+      [value]="filtroEstado"
+      (ionChange)="onFiltroEstado($event)">
+
+      <ion-segment-button value="Todos">
+        <ion-label>Todos</ion-label>
+      </ion-segment-button>
+
+      <ion-segment-button value="Pendiente">
+        <ion-label>Pendiente</ion-label>
+      </ion-segment-button>
+
+      <ion-segment-button value="Realizado">
+        <ion-label>Realizado</ion-label>
+      </ion-segment-button>
+
+      <ion-segment-button value="Reasignado">
+        <ion-label>Reasignado</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <!-- Filtro chofer -->
+    <ion-segment
+      class="app-segment"
+      [scrollable]="true"
+      [value]="filtroChofer"
+      (ionChange)="onFiltroChofer($event)">
+
+      <ion-segment-button value="Todos">
+        <ion-label>Todos</ion-label>
+      </ion-segment-button>
+
+        <ion-segment-button *ngFor="let c of choferes" [value]="c.toString()">
+        <ion-label>{{ c }}</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <ion-list>
+      <ion-reorder-group [disabled]="false" (ionItemReorder)="handleReorder($event)">
+  <ng-container *ngFor="let a of acopiosFiltrados; let i = index">
+
+    <ion-item class="app-item" detail="false">
+      <ion-reorder slot="start"></ion-reorder>
+
+      <ion-label (click)="a.mostrarDetalles = !a.mostrarDetalles">
+        <h2><span class="nro">{{ i + 1 }}</span> {{ a.cliente }}</h2>
+        <p>{{ a.direccion }}</p>
+
+        <p>
+          <strong>Hora:</strong> {{ a.horaRecogida || 'Sin hora' }}
+          &nbsp;|&nbsp;
+          <strong>Chofer:</strong> {{ a.chofer }}
+          &nbsp;|&nbsp;
+
+          <ion-badge class="app-badge" [color]="badgeColor(a.estado)">
+            {{ a.estado }}
+          </ion-badge>
+        </p>
+      </ion-label>
+    </ion-item>
+
+          <!-- Detalles -->
+          <div *ngIf="a.mostrarDetalles" class="detalle-box">
+
+            <ion-item lines="none" class="detalle-item">
+              <ion-label>
+                <p><strong>Fecha:</strong> {{ a.fecha }}</p>
+                <p><strong>Última visita:</strong> {{ a.ultimaVisita }}</p>
+                <p><strong>Intervalo:</strong> {{ a.intervalo }} días</p>
+              <p *ngIf="a.estado === 'Realizado'">
+                <strong>Monto a pagar:</strong> {{ a.monto_pagar ?? '—' }} $
+              </p>
+
+              <p *ngIf="a.estado === 'Realizado'">
+                <strong>Cantidad:</strong> {{ a.cantidad ?? '—' }} GL
+              </p>
+
+              </ion-label>
+            </ion-item>
+
+            <!-- Botones SOLO si está PENDIENTE -->
+<ng-container *ngIf="a.estado === 'Pendiente'; else botonesNoPendiente">
+
+  <ion-button class="app-btn"
+    expand="block"
+    fill="outline"
+    color="success"
+    (click)="completarAcopio(a); $event.stopPropagation()">
+    <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>
+    Completar
+  </ion-button>
+
+  <ion-button class="app-btn"
+    expand="block"
+    fill="outline"
+    color="danger"
+    (click)="reasignarAcopio(a); $event.stopPropagation()">
+    <ion-icon slot="start" name="close-circle-outline"></ion-icon>
+    Reasignar
+  </ion-button>
+
+  <ion-button class="app-btn"
+    expand="block"
+    fill="outline"
+    color="medium"
+    (click)="abrirMaps(a); $event.stopPropagation()">
+    <ion-icon slot="start" name="navigate-outline"></ion-icon>
+    Ubicación
+  </ion-button>
+
+  <ion-button class="app-btn"
+    expand="block"
+    fill="outline"
+    color="primary"
+    (click)="abrirModalEditar(a); $event.stopPropagation()">
+    <ion-icon slot="start" name="create-outline"></ion-icon>
+    Editar
+  </ion-button>
+
+  <ion-button class="app-btn"
+    expand="block"
+    fill="outline"
+    color="danger"
+    (click)="eliminarAcopio(a); $event.stopPropagation()">
+    <ion-icon slot="start" name="trash-outline"></ion-icon>
+    Eliminar
+  </ion-button>
+
+</ng-container>
+
+<!-- Botones SOLO si NO está PENDIENTE (Realizado / Reasignado) -->
+<ng-template #botonesNoPendiente>
+
+  <ion-button class="app-btn"
+    expand="block"
+    fill="outline"
+    color="medium"
+    (click)="abrirMaps(a); $event.stopPropagation()">
+    <ion-icon slot="start" name="navigate-outline"></ion-icon>
+    Ubicación
+  </ion-button>
+
+  <ion-button class="app-btn"
+    expand="block"
+    fill="outline"
+    color="warning"
+    (click)="editarRealizado(a); $event.stopPropagation()"
+    *ngIf="a.estado === 'Realizado'">
+    <ion-icon slot="start" name="create-outline"></ion-icon>
+    Corregir (Realizado)
+  </ion-button>
+
+  <ion-button class="app-btn"
+    expand="block"
+    fill="outline"
+    color="tertiary"
+    (click)="editarReasignado(a); $event.stopPropagation()"
+    *ngIf="a.estado === 'Reasignado'">
+    <ion-icon slot="start" name="create-outline"></ion-icon>
+    Corregir (Reasignado)
+  </ion-button>
+
+   <ion-button class="app-btn"
+    expand="block"
+    fill="outline"
+    color="danger"
+    (click)="eliminarAcopio(a); $event.stopPropagation()">
+    <ion-icon slot="start" name="trash-outline"></ion-icon>
+    Eliminar
+  </ion-button>
+
+</ng-template>
+          </div>
+        </ng-container>
+      </ion-reorder-group>
+    </ion-list>
+
+  </div>
+</ion-content>
+
+<!-- MODAL COMPLETAR -->
+<ion-modal class="app-modal"
+  [initialBreakpoint]="0.9"
+  [breakpoints]="[0, 0.9, 1]"
+  [isOpen]="mostrarModalCompletar"
+  (didDismiss)="cerrarModalCompletar()">
+
+  <ng-template>
+    <ion-header>
+      <ion-toolbar class="modal-toolbar">
+        <ion-title>Completar acopio</ion-title>
+
+        <ion-buttons slot="end">
+          <ion-button fill="clear" class="modal-close" (click)="cerrarModalCompletar()">
+            Cerrar
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="modal-content ion-padding">
+
+      <!-- Info del acopio -->
+      <div class="modal-info" *ngIf="acopioSeleccionado">
+        <div class="modal-cliente">{{ acopioSeleccionado.cliente }}</div>
+        <div class="modal-dir">{{ acopioSeleccionado.direccion }}</div>
+      </div>
+
+      <!-- Form en card -->
+      <div class="modal-card">
+        <ion-item class="modal-item" lines="none">
+          <ion-label position="stacked">Monto a pagar</ion-label>
+          <ion-input inputmode="numeric" type="number" [(ngModel)]="formCompletar.monto"></ion-input>
+        </ion-item>
+
+        <ion-item class="modal-item" lines="none">
+          <ion-label position="stacked">Cantidad</ion-label>
+          <ion-input inputmode="numeric" type="number" [(ngModel)]="formCompletar.cantidad"></ion-input>
+        </ion-item>
+
+        <ion-item class="modal-item" lines="none">
+          <ion-label position="stacked">Intervalo (días)</ion-label>
+          <ion-input inputmode="numeric" type="number" [(ngModel)]="formCompletar.intervalo"></ion-input>
+        </ion-item>
+      </div>
+
+      <ion-button expand="block" color="success" class="modal-primary" (click)="guardarCompletar()">
+        <ion-icon slot="start" name="save-outline"></ion-icon>
+        Confirmar
+      </ion-button>
+
+      <div class="modal-safe-area"></div>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+
+
+<!-- MODAL REASIGNAR / ANULAR -->
+<ion-modal class="app-modal"
+  [isOpen]="mostrarModalReasignar"
+  (didDismiss)="cerrarModalReasignar()">
+
+  <ng-template>
+    <ion-header>
+      <ion-toolbar class="modal-toolbar">
+        <ion-title>¿Seguro que quiere reasignar el acopio?</ion-title>
+
+        <ion-buttons slot="end">
+          <ion-button fill="clear" class="modal-close" (click)="cerrarModalReasignar()">
+            Cerrar
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="modal-content ion-padding">
+      <div class="modal-info" *ngIf="acopioSeleccionado">
+        <div class="modal-cliente">{{ acopioSeleccionado.cliente }}</div>
+        <div class="modal-dir">{{ acopioSeleccionado.direccion }}</div>
+        <div class="modal-extra">
+          <strong>Intervalo original:</strong> {{ acopioSeleccionado.intervalo }} días
+        </div>
+      </div>
+
+      <div class="modal-card">
+        <ion-item class="modal-item" lines="none">
+          <ion-label position="stacked">Nuevo intervalo (días)</ion-label>
+          <ion-input inputmode="numeric" type="number" [(ngModel)]="formReasignar.intervalo"></ion-input>
+        </ion-item>
+      </div>
+
+      <ion-button expand="block" color="danger" class="modal-primary" (click)="guardarReasignar()">
+      <ion-icon slot="start" name="swap-horizontal-outline"></ion-icon>
+        Confirmar reasignación
+      </ion-button>
+
+      <div class="modal-safe-area"></div>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+ <!-- =========================
+     MODAL AGREGAR (Acopio Emergencia)
+     ========================= -->
+<ion-modal
+  class="app-modal"
+  [isOpen]="mostrarModalAgregar"
+  [initialBreakpoint]="0.9"
+  [breakpoints]="[0, 0.9, 1]"
+  [keepContentsMounted]="true"
+  (didDismiss)="cerrarModalAgregar()"
+>
+  <ng-template>
+    <ion-header>
+      <ion-toolbar class="modal-toolbar">
+        <ion-title>Acopio de Emergencia</ion-title>
+        <ion-buttons slot="end">
+          <ion-button fill="clear" class="modal-close" (click)="cerrarModalAgregar()">
+            Cerrar
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="modal-content ion-padding">
+
+      <!-- ===== Cliente (campo tipo select que abre popover con searchbar adentro) ===== -->
+      <div class="modal-card">
+        <ion-item class="modal-item" lines="none" button (click)="abrirPopoverClientes($event)">
+          <ion-label position="stacked">Cliente</ion-label>
+
+          <!-- Muestra selección actual (Nombre + Dirección con salto de línea) -->
+          <div class="select-like">
+            {{ clienteSeleccionado ? mapClienteLabel(clienteSeleccionado) : 'Selecciona un cliente' }}
+          </div>
+
+          <ion-icon name="chevron-down-outline" slot="end"></ion-icon>
+        </ion-item>
+      </div>
+
+      <!-- ✅ Fecha nativa (Android estable) -->
+      <div class="date-card ion-margin-top">
+        <div class="date-head">
+          <div>
+            <div class="date-title">Fecha</div>
+            <div class="date-value">{{ formatearFechaLargaES(formAgregar.fecha) }}</div>
+          </div>
+
+          <ion-button fill="clear" size="small" class="date-today" (click)="setFechaHoy()">
+            Hoy
+          </ion-button>
+        </div>
+
+        <ion-item class="date-input" lines="none">
+          <ion-icon name="calendar-outline" slot="start"></ion-icon>
+          <ion-input
+            type="date"
+            [(ngModel)]="formAgregar.fecha">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <ion-button
+        expand="block"
+        color="success"
+        class="modal-primary ion-margin-top"
+        (click)="guardarAcopioEmergencia()">
+        <ion-icon slot="start" name="save-outline"></ion-icon>
+        Guardar
+      </ion-button>
+
+      <div class="modal-safe-area"></div>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+
+<ion-popover
+  class="cliente-popover-custom"
+  [isOpen]="mostrarPopoverClientes"
+  [event]="popoverEvent"
+  (didDismiss)="cerrarPopoverClientes()"
+>
+  <ng-template>
+    <ion-content class="ion-padding">
+
+      <ion-searchbar
+        class="app-search"
+        placeholder="Buscar por nombre o dirección..."
+        (ionInput)="onClienteSearchPopover($event)"
+        debounce="200">
+      </ion-searchbar>
+
+      <ion-list>
+        <ion-item
+          button
+          detail="false"
+          *ngFor="let c of clientesFiltradosPopover"
+          (click)="seleccionarClientePopover(c)">
+          <ion-label>
+            <div class="cliente-nombre">{{ c.Nombre }}</div>
+            <div class="cliente-dir">{{ c.Direccion }}</div>
+          </ion-label>
+        </ion-item>
+
+        <ion-item lines="none" *ngIf="clientesFiltradosPopover.length === 0">
+          <ion-label color="medium">Sin resultados</ion-label>
+        </ion-item>
+      </ion-list>
+
+    </ion-content>
+  </ng-template>
+</ion-popover>
+
+
+<!-- MODAL EDITAR -->
+<ion-modal
+  class="app-modal"
+  [isOpen]="mostrarModalEditar"
+   [initialBreakpoint]="0.9"
+  [breakpoints]="[0, 0.9, 1]"
+  [keepContentsMounted]="true"
+  (didDismiss)="cerrarModalEditar()">
+
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Editar acopio</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="cerrarModalEditar()">Cerrar</ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="ion-padding admin-modal">
+
+      <ion-item>
+        <ion-label position="stacked">Chofer</ion-label>
+        <ion-select placeholder="Selecciona chofer" [(ngModel)]="formEditar.id_chofer">
+          <ion-select-option *ngFor="let c of choferesData" [value]="c.id_chofer">
+            {{ c.Chofer_Nombre || c.Nombre || ('Chofer #' + c.id_chofer) }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Camión</ion-label>
+        <ion-select placeholder="Selecciona camión" [(ngModel)]="formEditar.id_camion">
+          <ion-select-option *ngFor="let t of camionesData" [value]="t.id_camion">
+            {{ t.Camion_Identificador || t.Identificador || ('Camión #' + t.id_camion) }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Hora de recogida</ion-label>
+        <ion-input placeholder="Ej: 08:30" [(ngModel)]="formEditar.hora_de_recogida"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" color="primary" class="ion-margin-top" (click)="guardarEditar()">
+        <ion-icon slot="start" name="save-outline"></ion-icon>
+        Guardar cambios
+      </ion-button>
+
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<!-- MODAL CORREGIR REALIZADO -->
+<ion-modal class="app-modal"
+  [initialBreakpoint]="0.9"
+  [breakpoints]="[0, 0.9, 1]"
+  [isOpen]="mostrarModalCorregirRealizado"
+  (didDismiss)="mostrarModalCorregirRealizado = false">
+
+  <ng-template>
+    <ion-header>
+      <ion-toolbar class="modal-toolbar">
+        <ion-title>Corregir acopio realizado</ion-title>
+
+        <ion-buttons slot="end">
+          <ion-button fill="clear" class="modal-close" (click)="mostrarModalCorregirRealizado = false">
+            Cerrar
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="modal-content ion-padding">
+      <div class="modal-info" *ngIf="acopioSeleccionado">
+        <div class="modal-cliente">{{ acopioSeleccionado.cliente }}</div>
+        <div class="modal-dir">{{ acopioSeleccionado.direccion }}</div>
+        <div class="modal-dir">Intervalo: {{ acopioSeleccionado.intervalo }} días</div>
+        <div class="modal-dir">Monto a Pagar: {{ acopioSeleccionado.monto_pagar }} $</div>
+        <div class="modal-dir">Cantidad: {{ acopioSeleccionado.cantidad}} Gl</div>
+      </div>
+      <div class="modal-extra">
+      <strong>Valores actuales:</strong><br>
+
+    </div>
+
+
+      <div class="modal-card">
+        <ion-item class="modal-item" lines="none">
+          <ion-label position="stacked">Monto a pagar</ion-label>
+          <ion-input
+            inputmode="numeric"
+            type="number"
+            placeholder="—"
+            [(ngModel)]="formCorregirRealizado.monto_pagar">
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="modal-item" lines="none">
+          <ion-label position="stacked">Cantidad</ion-label>
+          <ion-input
+            inputmode="numeric"
+            type="number"
+            placeholder="—"
+            [(ngModel)]="formCorregirRealizado.cantidad">
+          </ion-input>
+        </ion-item>
+
+        <ion-item class="modal-item" lines="none">
+          <ion-label position="stacked">Intervalo (días)</ion-label>
+          <ion-input
+            inputmode="numeric"
+            type="number"
+            placeholder="—"
+            [(ngModel)]="formCorregirRealizado.intervalo">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <ion-button expand="block" color="success" class="modal-primary" (click)="guardarCorreccionRealizado()">
+        <ion-icon slot="start" name="save-outline"></ion-icon>
+        Guardar cambios
+      </ion-button>
+
+      <div class="modal-safe-area"></div>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<!-- MODAL CORREGIR REASIGNADO -->
+<ion-modal class="app-modal"
+  [initialBreakpoint]="0.7"
+  [breakpoints]="[0, 0.7, 1]"
+  [isOpen]="mostrarModalCorregirReasignado"
+  (didDismiss)="mostrarModalCorregirReasignado = false">
+
+  <ng-template>
+    <ion-header>
+      <ion-toolbar class="modal-toolbar">
+        <ion-title>Corregir acopio reasignado</ion-title>
+
+        <ion-buttons slot="end">
+          <ion-button fill="clear" class="modal-close" (click)="mostrarModalCorregirReasignado = false">
+            Cerrar
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+    </ion-header>
+
+    <ion-content class="modal-content ion-padding">
+      <div class="modal-info" *ngIf="acopioSeleccionado">
+        <div class="modal-cliente">{{ acopioSeleccionado.cliente }}</div>
+        <div class="modal-dir">{{ acopioSeleccionado.direccion }}</div>
+        <div class="modal-extra">
+          <strong>Intervalo actual:</strong> {{ acopioSeleccionado.intervalo }} días
+        </div>
+      </div>
+
+      <div class="modal-card">
+        <ion-item class="modal-item" lines="none">
+          <ion-label position="stacked">Nuevo intervalo (días)</ion-label>
+          <ion-input
+            inputmode="numeric"
+            type="number"
+            placeholder="—"
+            [(ngModel)]="formCorregirReasignado.intervalo">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <ion-button expand="block" color="success" class="modal-primary" (click)="guardarCorreccionReasignado()">
+        <ion-icon slot="start" name="save-outline"></ion-icon>
+        Guardar cambios
+      </ion-button>
+
+      <div class="modal-safe-area"></div>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<ion-modal
+  class="mapa-modal"
+  [isOpen]="mostrarMapaFlotante"
+  (didDismiss)="cerrarMapaFlotante()">
+
+  <ng-template>
+    <ion-content class="mapa-wrapper">
+
+      <!-- Botón flotante cerrar -->
+      <ion-fab vertical="top" horizontal="end" slot="fixed">
+        <ion-fab-button
+          color="dark"
+          size="small"
+          (click)="cerrarMapaFlotante()">
+        <ion-icon name="close-outline" style="font-size:22px;"></ion-icon>
+       </ion-fab-button>
+      </ion-fab>
+
+      <!-- Iframe del mapa -->
+      <iframe
+        *ngIf="mapSafeUrl"
+        [src]="mapSafeUrl"
+        class="mapa-iframe"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+
+    </ion-content>
+  </ng-template>
+</ion-modal>

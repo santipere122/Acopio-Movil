@@ -1,0 +1,76 @@
+/* Fondo */
+.login-background {
+  --background: linear-gradient(180deg, #0f1115, #0b0d12);
+}
+
+/* Wrapper */
+.login-wrapper {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Card */
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--app-surface);
+  border-radius: 18px;
+  padding: 20px 18px 26px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+}
+
+/* Títulos */
+.title {
+  margin: 0;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.subtitle {
+  text-align: center;
+  margin: 6px 0 20px;
+  color: var(--app-muted);
+}
+
+/* Inputs */
+.login-item {
+  --background: var(--app-surface-2);
+  --color: var(--app-text);
+  border-radius: 14px;
+  margin-bottom: 14px;
+  padding-inline: 8px;
+}
+
+.login-item ion-input {
+  --padding-top: 6px;
+  --padding-bottom: 8px;
+}
+
+/* Iconos input */
+.login-item ion-icon {
+  color: var(--app-muted);
+  font-size: 20px;
+}
+
+/* Eye button */
+.eye-btn {
+  --color: var(--app-muted);
+}
+
+/* Recordar */
+.remember-item {
+  --background: transparent;
+  --color: var(--app-text);
+  margin-top: 6px;
+}
+
+/* Botón */
+.login-btn {
+  margin-top: 22px;
+  font-weight: 600;
+  --border-radius: 14px;
+}

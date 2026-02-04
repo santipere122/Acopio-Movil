@@ -1,0 +1,16 @@
+
+.logout-tab {
+  color: var(--ion-color-danger);
+
+  ion-icon {
+    color: var(--ion-color-danger);
+  }
+
+  ion-label {
+    font-weight: bold;
+  }
+}
+
+.logout-tab ion-icon {
+  font-size: 1.4rem;
+}
